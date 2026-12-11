@@ -1,9 +1,12 @@
 // src/components/Layout.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Store, UserCheck, Shield } from 'lucide-react';
+import { Store, Shield, LayoutDashboard } from 'lucide-react';
+import { useSellerAuth } from '../hooks/useSellerAuth';
 
 export default function Layout({ children }) {
+  const { isAuthenticated } = useSellerAuth();
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between">
       {/* App Header */}
@@ -28,12 +31,22 @@ export default function Layout({ children }) {
           {/* Quick Access Links */}
           <div className="flex items-center space-x-2">
             <Link
-              to="/seller/login"
+              to={isAuthenticated ? '/seller/dashboard' : '/seller/login'}
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-700/60 hover:bg-orange-700 text-white border border-orange-500/50 transition active:scale-95"
             >
-              <Store className="w-3.5 h-3.5 text-orange-200" />
-              <span className="hidden sm:inline">Seller Portal</span>
-              <span className="sm:hidden">Seller</span>
+              {isAuthenticated ? (
+                <>
+                  <LayoutDashboard className="w-3.5 h-3.5 text-emerald-300" />
+                  <span className="hidden sm:inline">My Shop</span>
+                  <span className="sm:hidden">My Shop</span>
+                </>
+              ) : (
+                <>
+                  <Store className="w-3.5 h-3.5 text-orange-200" />
+                  <span className="hidden sm:inline">Seller Portal</span>
+                  <span className="sm:hidden">Seller</span>
+                </>
+              )}
             </Link>
 
             <Link

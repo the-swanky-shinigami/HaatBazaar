@@ -12,7 +12,7 @@ DELETE FROM shops;
 -- Default PIN for seed shops is '1234'
 -- Salt: a1b2c3d4e5f678901234567890abcdef
 -- Hash of '1234a1b2c3d4e5f678901234567890abcdef' (SHA-256)
--- = e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4cedd97dbbf830b501bf0353c
+-- = 36f3d4e520613f0e39d8be3ec97116bfca20b657fe5e616ca109ee7982c1e854
 
 INSERT INTO shops (
     id, name, owner_name, phone, pin_hash, pin_salt,
@@ -24,7 +24,7 @@ INSERT INTO shops (
     'Ramesh Kirana Store',
     'Ramesh Kumar Patel',
     '9876543210',
-    'e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4cedd97dbbf830b501bf0353c',
+    '36f3d4e520613f0e39d8be3ec97116bfca20b657fe5e616ca109ee7982c1e854',
     'a1b2c3d4e5f678901234567890abcdef',
     'groceries',
     'Ward 4 (Bazaar Chowk)',
@@ -41,7 +41,7 @@ INSERT INTO shops (
     'Geeta Medical Store',
     'Geeta Devi Sharma',
     '9876543211',
-    'e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4cedd97dbbf830b501bf0353c',
+    '36f3d4e520613f0e39d8be3ec97116bfca20b657fe5e616ca109ee7982c1e854',
     'a1b2c3d4e5f678901234567890abcdef',
     'medical',
     'Ward 2 (Hospital Road)',
@@ -58,7 +58,7 @@ INSERT INTO shops (
     'Kisan Beej & Khad Bhandar',
     'Suresh Yadav',
     '9876543212',
-    'e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4cedd97dbbf830b501bf0353c',
+    '36f3d4e520613f0e39d8be3ec97116bfca20b657fe5e616ca109ee7982c1e854',
     'a1b2c3d4e5f678901234567890abcdef',
     'fertilizer',
     'Ward 7 (Mandi Gate)',

@@ -1,13 +1,10 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { handle } from 'hono/cloudflare-pages';
+import { AppEnv, Bindings } from '../../server/types';
+import { sellerRoutes } from '../../server/routes/sellers';
 
-export type Bindings = {
-  DB: D1Database;
-  ADMIN_SECRET_KEY: string;
-  JWT_SECRET: string;
-  ADMIN_UPI_VPA: string;
-};
+export type { Bindings };
 
 // Master Categories (Bilingual with icons)
 export const CATEGORIES = [
@@ -25,7 +22,7 @@ export const CATEGORIES = [
   { id: 'other',          label: 'Other',                 emoji: '📦', labelHi: 'अन्य' },
 ];
 
-const app = new Hono<{ Bindings: Bindings }>().basePath('/api');
+const app = new Hono<AppEnv>().basePath('/api');
 
 // Global CORS middleware
 app.use('*', cors());
@@ -235,6 +232,11 @@ app.get('/shops/:id/items', async (c) => {
     return c.json({ error: err.message || 'Failed to retrieve items' }, 500);
   }
 });
+
+// -------------------------------------------------------------
+// Seller Portal Routes (/api/sellers/*)
+// -------------------------------------------------------------
+app.route('/sellers', sellerRoutes);
 
 // 404 catch-all
 app.notFound((c) => c.json({ error: 'Endpoint Not Found' }, 404));

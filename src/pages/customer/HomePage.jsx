@@ -1,6 +1,7 @@
 // src/pages/customer/HomePage.jsx
 import React from 'react';
-import { Store, Sparkles, SlidersHorizontal } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Store, Sparkles, ArrowRight } from 'lucide-react';
 import { useShops } from '../../hooks/useShops';
 import { getCategoryMeta } from '../../lib/formatters';
 import SearchBar from '../../components/SearchBar';
@@ -120,6 +121,38 @@ export default function HomePage() {
           ))}
         </div>
       )}
+
+      {/* Seller Onboarding CTA */}
+      <section className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start space-x-3.5">
+          <div className="w-11 h-11 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <Store className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-base font-bold text-slate-900">
+              Own a shop in the local haat?
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-500">
+              अपनी दुकान जोड़ें • List your inventory & get direct customer calls for ₹99/month.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center space-x-2">
+          <Link
+            to="/seller/register"
+            className="inline-flex items-center space-x-2 px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-sm transition active:scale-95 whitespace-nowrap"
+          >
+            <span>Register Shop</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            to="/seller/login"
+            className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold rounded-2xl transition whitespace-nowrap"
+          >
+            Seller Login
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
